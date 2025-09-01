@@ -1,0 +1,14 @@
+<ion-card class="news-card" *ngIf="article">
+  <div class="news-image-container" *ngIf="article.urlToImage">
+    <img [src]="article.urlToImage" alt="{{ article.title || 'Noticia' }}" />
+  </div>
+
+  <ion-card-header>
+    <ion-card-title>{{ article.title || 'Sin título' }}</ion-card-title>
+    <ion-card-subtitle>{{ article.source?.name || 'Fuente desconocida' }}</ion-card-subtitle>
+  </ion-card-header>
+
+  <ion-card-content>
+    {{ article.description || 'Sin descripción disponible' }}
+  </ion-card-content>
+</ion-card>

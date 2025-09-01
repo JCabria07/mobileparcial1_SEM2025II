@@ -1,0 +1,122 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Iniciar sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- LOGIN -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Login</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <form [formGroup]="loginForm">
+        <ion-item>
+          <ion-label position="floating">Correo</ion-label>
+          <ion-input formControlName="email" type="email"></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="loginForm.controls['email'].touched && loginForm.controls['email'].errors?.['required']">
+          Correo es requerido
+        </ion-text>
+        <ion-text color="danger" *ngIf="loginForm.controls['email'].touched && loginForm.controls['email'].errors?.['email']">
+          Correo no válido
+        </ion-text>
+
+        <ion-item>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input formControlName="password" type="password"></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="loginForm.controls['password'].touched && loginForm.controls['password'].errors?.['required']">
+          Contraseña requerida
+        </ion-text>
+
+        <ion-button expand="block" (click)="onLogin()">Ingresar</ion-button>
+        <ion-button expand="block" fill="clear" (click)="showRegisterModal = true">
+          ¿No tienes cuenta? Regístrate
+        </ion-button>
+      </form>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- MODAL REGISTRO -->
+  <ion-modal [isOpen]="showRegisterModal" (didDismiss)="showRegisterModal = false">
+    <ng-template>
+      <ion-header>
+        <ion-toolbar>
+          <ion-title>Registro</ion-title>
+          <ion-buttons slot="end">
+            <ion-button (click)="showRegisterModal = false">Cerrar</ion-button>
+          </ion-buttons>
+        </ion-toolbar>
+      </ion-header>
+
+      <ion-content class="ion-padding">
+        <form [formGroup]="registerForm">
+          <ion-item>
+            <ion-label position="floating">Nombre</ion-label>
+            <ion-input formControlName="name"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls['name'].touched && registerForm.controls['name'].errors?.['required']">
+            Nombre requerido
+          </ion-text>
+
+          <ion-item>
+            <ion-label position="floating">Apellido</ion-label>
+            <ion-input formControlName="lastName"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls['lastName'].touched && registerForm.controls['lastName'].errors?.['required']">
+            Apellido requerido
+          </ion-text>
+
+          <ion-item>
+            <ion-label position="floating">Correo</ion-label>
+            <ion-input formControlName="regEmail" type="email"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls['regEmail'].touched && registerForm.controls['regEmail'].errors?.['required']">
+            Correo requerido
+          </ion-text>
+          <ion-text color="danger" *ngIf="registerForm.controls['regEmail'].touched && registerForm.controls['regEmail'].errors?.['email']">
+            Correo no válido
+          </ion-text>
+
+          <ion-item>
+            <ion-label position="floating">Contraseña</ion-label>
+            <ion-input formControlName="password" type="password"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls['password'].touched && registerForm.controls['password'].errors?.['required']">
+            Contraseña requerida
+          </ion-text>
+          <ion-text color="danger" *ngIf="registerForm.controls['password'].touched && registerForm.controls['password'].errors?.['minlength']">
+            Mínimo 6 caracteres
+          </ion-text>
+
+          <ion-item>
+            <ion-label position="floating">Confirmar Contraseña</ion-label>
+            <ion-input formControlName="confirmPassword" type="password"></ion-input>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.errors?.['notMatching'] && registerForm.controls['confirmPassword'].touched">
+            Las contraseñas no coinciden
+          </ion-text>
+
+          <ion-item>
+            <ion-label>País</ion-label>
+            <ion-select formControlName="country" interface="popover">
+              <ion-select-option *ngFor="let c of countries" [value]="c">
+                {{ c.unicodeFlag }} {{ c.name }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+          <ion-text color="danger" *ngIf="registerForm.controls['country'].touched && registerForm.controls['country'].errors?.['required']">
+            Seleccione un país
+          </ion-text>
+
+          <ion-button expand="block" (click)="onRegister()">Registrar</ion-button>
+        </form>
+      </ion-content>
+    </ng-template>
+  </ion-modal>
+
+</ion-content>

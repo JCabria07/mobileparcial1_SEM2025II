@@ -1,20 +1,28 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<app-header></app-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ng-container *ngIf="articles && articles.length > 0; else noNews">
+    <div *ngFor="let article of articles">
+      <app-news-card *ngIf="article" [article]="article"></app-news-card>
+    </div>
+
+    <ion-button
+      expand="full"
+      (click)="loadMore()"
+      *ngIf="!loading"
+      class="load-more-btn"
+    >
+      Cargar más
+    </ion-button>
+
+    <ion-spinner *ngIf="loading" name="crescent" class="spinner-center"></ion-spinner>
+  </ng-container>
+
+  <ng-template #noNews>
+    <p class="ion-text-center">No hay noticias disponibles.</p>
+  </ng-template>
 </ion-content>
